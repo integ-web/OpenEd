@@ -1,96 +1,82 @@
 <div align="center">
-  
-# OpenEd Platform
-**Source-backed Learning for Frontier Model Evaluation**
 
-[![React Router](https://img.shields.io/badge/React_Router-v6-CA4245?style=for-the-badge&logo=react-router&logoColor=white)](https://reactrouter.com/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+# Frontier Model Evaluation (FME)
+
+**Interactive Course & Aster-3 Capstone Studio**
+
+[![Live Course](https://img.shields.io/badge/Live_Course-OpenEd_FME-2563EB?style=for-the-badge)](https://integ-web.github.io/OpenEd/learn/courses/fme)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 
 </div>
 
 ---
 
-**🌐 Live Demo:** [https://integ-web.github.io/OpenEd/](https://integ-web.github.io/OpenEd/)
+**Live Course:** [https://integ-web.github.io/OpenEd/learn/courses/fme](https://integ-web.github.io/OpenEd/learn/courses/fme)
 
-## 📌 Overview
-**OpenEd** is an advanced, source-backed learning platform. It serves as the primary runtime environment for the **Frontier Model Evaluation** certification course, designed for safety researchers, engineers, and AI practitioners.
+## Overview
 
-The platform provides an integrated learning experience featuring:
-- **Bring Your Own Key (BYOK) AI Coach**: An intelligent, grounded tutor that natively interfaces with OpenAI, Anthropic, Google, and Ollama APIs entirely from the client side without storing keys on any central server.
-- **Video Reference Player**: Contextually-aware media playback mapped strictly to evaluated source material.
-- **Capstone Studio**: A dynamic environment to build risk dashboards, benchmark packets, and executive evidence libraries.
+A focused, 6-phase, 51-hour course on evaluating frontier AI systems — covering threat models, benchmarks, red teaming, harnesses, evidence standards, and pre-deployment release decisions.
+
+The deployed app opens directly into **Clerk sign-in** and takes authenticated learners straight to the **FME course** (`/learn/courses/fme`) and its linked **Aster-3 Capstone Studio** (`/capstone/brief`).
+
+### Key Features
+
+- **6-Phase Course Workspace** (`/learn/courses/fme`): Video-anchored lessons, learning map, case studies, simulations, quizzes, evidence library, benchmark builder, risk dashboard, glossary, source library, and content QA.
+- **Aster-3 Capstone Studio** (`/capstone/brief`): A 12-section pre-deployment evaluation dossier linked directly from the course sidebar, with quality gates and release decision workflow.
+- **BYOK AI Coach**: Client-side Bring-Your-Own-Key tutor built into lessons. Supports OpenAI, Anthropic, Google, and local Ollama (plus mock mode with no key required). Keys stay in the browser only.
+- **Clerk Authentication & Local Data**: Authentication is handled by Clerk. Course progress, artifacts, and BYOK settings stay strictly in the browser's local/session storage — no centralized backend stores learner data.
 
 ---
 
-## 🏗️ Architecture & Tech Stack
+## Project Structure
 
-### Core Technologies
-- **Framework:** React 18
-- **Routing:** React Router v6
-- **Build Tool:** Vite
-- **Styling:** Tailwind CSS + Radix UI Primitives (Shadcn UI)
-- **Data Persistence:** Supabase (with automatic local storage fallback for mock deployments)
-
-### Directory Structure
-```
+```text
 src/
-├── app/                  # App shell, routing, and global providers
-├── components/           # Shared UI primitives (Shadcn)
-├── data/                 # Course content, video registries, BYOK storage
-├── features/             # Feature modules
-│   ├── auth/             # Authentication & user management
-│   ├── capstone/         # Capstone assessment and evaluation reports
-│   ├── course/           # The core Learner runtime & dashboard
-│   ├── educator/         # Educator Studio (Content management)
-│   ├── fme/              # FME specific domain models
-│   ├── portfolio/        # User portfolios and achievements
-│   └── tutor/            # BYOK and AI Tutor components
-└── shared/               # Shared utilities and helpers
+├── app/                 # Entrypoint, router, auth & global providers
+├── components/ui/       # Shared UI primitives (Radix / shadcn)
+├── data/                # Lesson content, video registry, BYOK client storage
+├── features/
+│   ├── auth/            # Clerk sign-in / sign-up shell (with local dev fallback)
+│   ├── capstone/        # Aster-3 12-section Capstone Studio
+│   ├── course/          # FME course layout, context, coach, player & screens
+│   └── fme/             # Shared FME design tokens
+├── shared/utils/        # Auth redirect sanitization helpers
+└── styles/              # Global CSS & Tailwind setup
 ```
 
 ---
 
-## 🚀 Getting Started
+## Local Development
 
 ### Prerequisites
-- Node.js `v18+`
-- npm `v9+`
 
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/OpenEd.git
-   cd OpenEd
-   ```
+- Node.js `18+`
+- npm `9+`
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+### Setup
 
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-
-### Building for Production
-To build the application for deployment (e.g., GitHub Pages):
 ```bash
-npm run build
+npm install
+cp .env.example .env
 ```
-This command compiles TypeScript and bundles the application into the `dist` directory.
+
+Set `VITE_CLERK_PUBLISHABLE_KEY` in `.env` to enable Clerk authentication locally. If left blank, the app falls back to local browser mock authentication for development and tests.
+
+### Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Type-check and build production bundle into `dist/` |
+| `npm test` | Run Vitest unit tests |
+| `npm run deploy` | Build and publish `dist/` to GitHub Pages (`gh-pages`) |
 
 ---
 
-## 🔐 Security & BYOK Architecture
-A core feature of the OpenEd platform is the **Bring Your Own Key (BYOK)** integration.
-- API keys are **never** transmitted to our backend.
-- Keys are securely encrypted and stored locally via `localBrowserStorage`.
-- All requests to LLM providers are made client-side.
+## Security & Privacy
 
----
-
-## 📄 License
-This project is licensed under the MIT License.
+- Only the public `VITE_CLERK_PUBLISHABLE_KEY` is used client-side; `.env` is gitignored and never committed.
+- User credentials are handled exclusively by Clerk.
+- Learner progress and optional BYOK API keys remain strictly local in the user's browser.

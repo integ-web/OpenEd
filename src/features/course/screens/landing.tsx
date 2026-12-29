@@ -1,4 +1,5 @@
 ﻿import { Shield, ArrowRight, Play, BookOpen, Sparkles, Target } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { C, fonts, shadow } from '../../fme/types';
 import { MODULES, type ScreenProps } from '../course-types';
 import { useAuth } from "../../../app/providers";
@@ -12,9 +13,9 @@ const PERSONAS = [
 
 const PROMISES = [
   { icon: <Play size={16} />, color: '#2563EB', bg: '#EFF6FF', bdr: '#BFDBFE', label: 'Video-first learning', desc: 'Every lesson anchors on a video, with structured tabs for understanding, practice, and building.' },
-  { icon: <Target size={16} />, color: '#0F766E', bg: '#CCFBF1', bdr: '#99F6E4', label: 'Artifact portfolio', desc: 'Each phase produces a portfolio-ready artifact â€” evaluation rubrics, harnesses, red-team reports.' },
+  { icon: <Target size={16} />, color: '#0F766E', bg: '#CCFBF1', bdr: '#99F6E4', label: 'Artifact portfolio', desc: 'Each phase produces a portfolio-ready artifact — evaluation rubrics, harnesses, red-team reports.' },
   { icon: <Sparkles size={16} />, color: '#6D28D9', bg: '#F5F3FF', bdr: '#DDD6FE', label: 'AI Coach', desc: 'An in-lesson AI Coach helps you clarify concepts, fill artifacts, and connect lessons to the capstone.' },
-  { icon: <BookOpen size={16} />, color: '#B45309', bg: '#FFFBEB', bdr: '#FDE68A', label: 'Source-backed', desc: 'Every lesson cites real papers, frameworks, and tools â€” no invented citations or vague claims.' },
+  { icon: <BookOpen size={16} />, color: '#B45309', bg: '#FFFBEB', bdr: '#FDE68A', label: 'Source-backed', desc: 'Every lesson cites real papers, frameworks, and tools — no invented citations or vague claims.' },
 ];
 
 export function LandingScreen({ state, navigate }: ScreenProps) {
@@ -40,12 +41,12 @@ export function LandingScreen({ state, navigate }: ScreenProps) {
             </button>
           ) : (
             <>
-              <a href="/login" style={{ fontFamily: fonts.sans, fontSize: 13, color: c.textSecondary, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'none' }}>
+              <Link to="/login" style={{ fontFamily: fonts.sans, fontSize: 13, color: c.textSecondary, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'none' }}>
                 Sign in
-              </a>
-              <a href="/signup" style={{ fontFamily: fonts.sans, fontSize: 13, fontWeight: 600, color: '#fff', background: '#2563EB', border: 'none', padding: '8px 20px', borderRadius: 8, cursor: 'pointer', textDecoration: 'none' }}>
+              </Link>
+              <Link to="/signup" style={{ fontFamily: fonts.sans, fontSize: 13, fontWeight: 600, color: '#fff', background: '#2563EB', border: 'none', padding: '8px 20px', borderRadius: 8, cursor: 'pointer', textDecoration: 'none' }}>
                 Start learning
-              </a>
+              </Link>
             </>
           )}
         </div>
@@ -69,9 +70,9 @@ export function LandingScreen({ state, navigate }: ScreenProps) {
                 Go to dashboard <ArrowRight size={15} />
               </button>
             ) : (
-              <a href="/signup" style={{ background: '#2563EB', color: '#fff', border: 'none', padding: '14px 30px', borderRadius: 8, fontSize: 15, fontWeight: 600, cursor: 'pointer', fontFamily: fonts.sans, display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
+              <Link to="/signup" style={{ background: '#2563EB', color: '#fff', border: 'none', padding: '14px 30px', borderRadius: 8, fontSize: 15, fontWeight: 600, cursor: 'pointer', fontFamily: fonts.sans, display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
                 Start learning <ArrowRight size={15} />
-              </a>
+              </Link>
             )}
             <button onClick={() => navigate('modules')} style={{ background: 'transparent', color: c.textSecondary, border: `1px solid ${c.border}`, padding: '14px 24px', borderRadius: 8, fontSize: 14, cursor: 'pointer', fontFamily: fonts.sans }}>
               Preview the course
@@ -169,11 +170,11 @@ export function LandingScreen({ state, navigate }: ScreenProps) {
               </button>
             ) : (
               <>
-                <a href="/signup" style={{ background: '#2563EB', color: '#fff', border: 'none', padding: '14px 32px', borderRadius: 8, fontSize: 15, fontWeight: 600, cursor: 'pointer', fontFamily: fonts.sans, display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
+                <Link to="/signup" style={{ background: '#2563EB', color: '#fff', border: 'none', padding: '14px 32px', borderRadius: 8, fontSize: 15, fontWeight: 600, cursor: 'pointer', fontFamily: fonts.sans, display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
                   Start learning <ArrowRight size={15} />
-                </a>
+                </Link>
                 <button onClick={() => navigate('diagnostic')} style={{ background: 'transparent', color: c.textSecondary, border: `1px solid ${c.border}`, padding: '14px 24px', borderRadius: 8, fontSize: 14, cursor: 'pointer', fontFamily: fonts.sans }}>
-                  I have experience â€” take the diagnostic
+                  I have experience — take the diagnostic
                 </button>
               </>
             )}

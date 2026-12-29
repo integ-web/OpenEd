@@ -3,7 +3,7 @@ import { Outlet, useLocation, useNavigate as useRouterNavigate } from 'react-rou
 import {
   Shield, Moon, Sun, LayoutDashboard, Map, BookOpen,
   FileText, Package, BarChart3, GraduationCap,
-  Library, FlaskConical, User, ClipboardCheck, LogOut, Settings, TrendingUp, ChevronDown, Menu, X
+  Library, FlaskConical, User, ClipboardCheck, LogOut, TrendingUp, ChevronDown, Menu, X
 } from 'lucide-react';
 import { C, fonts, shadow } from '../fme/types';
 import { MODULES, TOTAL_HOURS, type ScreenId, type PhaseId } from './course-types';
@@ -19,7 +19,7 @@ function useActiveScreen(): ScreenId | null {
   return null;
 }
 
-// â”€â”€ User Profile Dropdown â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── User Profile Dropdown ──────────────────────────────────────────────────────
 function UserProfileMenu({ dark }: { dark: boolean }) {
   const { user, signOut } = useAuth();
   const { navigate } = useCourse();
@@ -46,7 +46,7 @@ function UserProfileMenu({ dark }: { dark: boolean }) {
   async function handleSignOut() {
     setOpen(false);
     await signOut();
-    routerNav('/');
+    routerNav('/login');
   }
 
   return (
@@ -90,7 +90,6 @@ function UserProfileMenu({ dark }: { dark: boolean }) {
           {/* Menu items */}
           {[
             { icon: <TrendingUp size={14} />, label: 'My progress', action: () => { setOpen(false); navigate('dashboard'); } },
-            { icon: <Settings size={14} />, label: 'Settings', action: () => { setOpen(false); } },
           ].map(item => (
             <button key={item.label} onClick={item.action} style={{
               width: '100%', display: 'flex', alignItems: 'center', gap: 10,

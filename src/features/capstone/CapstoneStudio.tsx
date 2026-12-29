@@ -113,7 +113,7 @@ function Sidebar({ currentIdx }: { currentIdx: number }) {
     >
       <div className="p-5 border-b border-border">
         <button
-          onClick={() => navigate("/")}
+          onClick={() => navigate("/learn/courses/fme/course/dashboard")}
           className="flex items-center gap-2 mb-3 opacity-70 hover:opacity-100 transition-opacity"
           style={{ cursor: "pointer", background: "none", border: "none", padding: 0 }}
         >

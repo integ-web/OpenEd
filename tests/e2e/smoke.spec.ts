@@ -1,14 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-test("public routes render", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("heading", { name: /learn with sources/i })).toBeVisible();
+test("root and legacy routes redirect unauthenticated visitors to login", async ({ page }) => {
+  await page.goto("/OpenEd/");
+  await expect(page).toHaveURL(/\/OpenEd\/login$/);
 
-  await page.goto("/courses/fme");
-  await expect(page.getByRole("heading", { name: /frontier model evaluations/i })).toBeVisible();
-});
+  await page.goto("/OpenEd/learn/courses/fme");
+  await expect(page).toHaveURL(/\/OpenEd\/login$/);
 
-test("protected routes redirect logged-out visitors", async ({ page }) => {
-  await page.goto("/team");
-  await expect(page).toHaveURL(/\/login$/);
+  await page.goto("/OpenEd/courses");
+  await expect(page).toHaveURL(/\/OpenEd\/login$/);
+
+  await page.goto("/OpenEd/capstone/brief");
+  await expect(page).toHaveURL(/\/OpenEd\/login$/);
 });

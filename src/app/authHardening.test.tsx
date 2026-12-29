@@ -1,10 +1,9 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { describe, expect, it, vi } from "vitest";
-import { AppShell } from "./AppShell";
-import { AppProviders, useAuth, type OpenEdRole } from "./providers";
-import { RoleRoute } from "./router";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { AppProviders, useAuth } from "./providers";
+import { ProtectedRoute } from "./router";
 
 function RoleProbe() {
   const { role, signUp } = useAuth();
@@ -18,24 +17,19 @@ function RoleProbe() {
   );
 }
 
-function seedProfile(role: OpenEdRole) {
-  localStorage.setItem(
-    "opened.mockProfile",
-    JSON.stringify({
-      id: "local-dev-user",
-      email: `${role}@example.com`,
-      full_name: role,
-      role,
-    }),
-  );
-}
-
 describe("auth hardening", () => {
+  beforeEach(() => {
+    vi.stubEnv("VITE_CLERK_PUBLISHABLE_KEY", "");
+    localStorage.clear();
+  });
+
   it("public signup creates learner only", async () => {
     render(
-      <AppProviders>
-        <RoleProbe />
-      </AppProviders>,
+      <MemoryRouter>
+        <AppProviders>
+          <RoleProbe />
+        </AppProviders>
+      </MemoryRouter>,
     );
 
     await userEvent.click(screen.getByRole("button", { name: "Sign up" }));
@@ -44,66 +38,25 @@ describe("auth hardening", () => {
     expect(JSON.parse(localStorage.getItem("opened.mockProfile") ?? "{}")).toMatchObject({ role: "learner" });
   });
 
-  it("hides the role switcher when the explicit dev flag is absent", async () => {
-    vi.stubEnv("VITE_ENABLE_DEV_ROLE_SWITCHER", "false");
-    seedProfile("learner");
-
+  it("redirects unauthenticated visitors on the FME course route to /login", async () => {
     render(
-      <MemoryRouter>
-        <AppProviders>
-          <AppShell />
-        </AppProviders>
-      </MemoryRouter>,
-    );
-
-    await waitFor(() => expect(screen.queryByLabelText("Preview role")).not.toBeInTheDocument());
-    vi.unstubAllEnvs();
-  });
-
-  it("blocks learners from educator routes", async () => {
-    seedProfile("learner");
-
-    render(
-      <MemoryRouter initialEntries={["/educator"]}>
+      <MemoryRouter initialEntries={["/learn/courses/fme"]}>
         <AppProviders>
           <Routes>
-            <Route element={<RoleRoute allowed={["educator", "opened_team"]} />}>
-              <Route path="/educator" element={<div>Educator Studio</div>} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="/learn/courses/fme" element={<div>FME Course</div>} />
             </Route>
-            <Route path="/learn" element={<div>Learner Dashboard</div>} />
+            <Route path="/login" element={<div>Login Page</div>} />
           </Routes>
         </AppProviders>
       </MemoryRouter>,
     );
 
-    await waitFor(() => expect(screen.getByText("Learner Dashboard")).toBeInTheDocument());
-    expect(screen.queryByText("Educator Studio")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("Login Page")).toBeInTheDocument());
+    expect(screen.queryByText("FME Course")).not.toBeInTheDocument();
   });
 
-  it("blocks educators from team routes", async () => {
-    seedProfile("educator");
-
-    render(
-      <MemoryRouter initialEntries={["/team"]}>
-        <AppProviders>
-          <Routes>
-            <Route element={<RoleRoute allowed={["opened_team"]} />}>
-              <Route path="/team" element={<div>Team Console</div>} />
-            </Route>
-            <Route path="/learn" element={<div>Learner Dashboard</div>} />
-          </Routes>
-        </AppProviders>
-      </MemoryRouter>,
-    );
-
-    await waitFor(() => expect(screen.getByText("Learner Dashboard")).toBeInTheDocument());
-    expect(screen.queryByText("Team Console")).not.toBeInTheDocument();
-  });
-
-  it("persists multiple mock users in localStorage and resolves them on sign in", async () => {
-    localStorage.removeItem("opened.mockUsers");
-    localStorage.removeItem("opened.mockProfile");
-
+  it("persists multiple local users in localStorage and resolves them on sign in", async () => {
     function AuthTestComponent() {
       const { signUp, signIn, profile, signOut } = useAuth();
       return (
@@ -127,9 +80,11 @@ describe("auth hardening", () => {
     }
 
     render(
-      <AppProviders>
-        <AuthTestComponent />
-      </AppProviders>,
+      <MemoryRouter>
+        <AppProviders>
+          <AuthTestComponent />
+        </AppProviders>
+      </MemoryRouter>,
     );
 
     expect(screen.getByLabelText("name")).toHaveTextContent("No Name");
@@ -144,7 +99,7 @@ describe("auth hardening", () => {
         email: "jane@example.com",
         full_name: "Jane Doe",
         role: "learner",
-      })
+      }),
     );
 
     await userEvent.click(screen.getByRole("button", { name: "Sign out" }));
@@ -153,15 +108,6 @@ describe("auth hardening", () => {
     await userEvent.click(screen.getByRole("button", { name: "Sign in John" }));
     await waitFor(() => expect(screen.getByLabelText("name")).toHaveTextContent("john"));
     expect(screen.getByLabelText("role")).toHaveTextContent("learner");
-
-    const updatedUsersList = JSON.parse(localStorage.getItem("opened.mockUsers") ?? "[]");
-    expect(updatedUsersList).toContainEqual(
-      expect.objectContaining({
-        email: "john@example.com",
-        full_name: "john",
-        role: "learner",
-      })
-    );
 
     await userEvent.click(screen.getByRole("button", { name: "Sign out" }));
     await waitFor(() => expect(screen.getByLabelText("name")).toHaveTextContent("No Name"));

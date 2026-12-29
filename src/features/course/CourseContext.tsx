@@ -18,7 +18,7 @@ export const SCREEN_PATHS: Record<ScreenId, string> = {
   evidence:     '/learn/courses/fme/course/evidence',
   benchmark:    '/learn/courses/fme/course/benchmark',
   risk:         '/learn/courses/fme/course/risk',
-  capstone:     '/capstone',
+  capstone:     '/capstone/brief',
   portfolio:    '/learn/courses/fme/course/portfolio',
   certificate:  '/learn/courses/fme/certificate',
   glossary:     '/learn/courses/fme/course/glossary',
